@@ -47,10 +47,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mk{position:relative;width:0;height:0}
 .mk .d{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .mk .l{position:absolute;left:9px;top:-10px;white-space:nowrap;font-size:13px;font-weight:700;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 1px #fff;cursor:pointer}
-.mk .l.v2,.mk .l.v3,.mk.station .b,.mk.flug .b,.area{display:none}
-#map.z10 .mk .l.v2,#map.z11 .mk .l.v3,#map.z10 .mk.station .b,#map.z10 .mk.flug .b,#map.z10 .area{display:block}
+.mk.station .b,.area{display:none}
+#map.z10 .mk.station .b,#map.z10 .area{display:block}
 .mk .l.left{left:auto;right:9px}
-.mk .l.hid{visibility:hidden}
+.mk .l{transition:opacity .18s}
+.mk .l.hid{opacity:0;pointer-events:none}
+/* Kacheln überlappen um 1 Pixel, sonst entstehen beim stufenlosen Zoom helle Nähte */
+.leaflet-container img.leaflet-tile{width:257px!important;height:257px!important;mix-blend-mode:normal!important}
+header{touch-action:pan-x}.leaflet-control button,.leaflet-control a{touch-action:manipulation}
 #map.topo .mk.ort .l,#map.topo .area{display:none!important}
 @media(max-width:600px){.leaflet-control-attribution{font-size:10px;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .mk.ort .d{background:#111}
@@ -68,14 +72,19 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #leg th{font-weight:600}
 #leg td button{font:inherit;font-weight:700;border:0;border-radius:50%;width:26px;height:26px;background:var(--acc);color:#fff;cursor:pointer}
 .scroll{overflow-x:auto}
-.tour{display:grid;gap:5px;margin:4px 0 10px}
-.tour button{font:inherit;text-align:left;border:1px solid var(--line);border-radius:9px;background:none;color:var(--ink);padding:7px 9px;cursor:pointer}
-.tour b,.tour span{display:block}
-.tour span{color:var(--muted);font-size:13px;line-height:1.35}
+.tour{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.tour button{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);padding:6px 11px;min-height:38px;cursor:pointer}
+.tour button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tt{margin:0 0 8px}#tt:empty{display:none}
+#leg .in details{border-top:1px solid var(--line)}
+#leg .in summary{padding:9px 0;font-weight:600}
+#leg .in details>:last-child{margin-bottom:10px}
+#leg .pk{display:inline-block;width:11px;height:11px;border-radius:50%;background:#0a8fa8;border:3px solid #0a8fa8;box-sizing:border-box;margin-right:5px}
+#leg .pk.leer{background:#fff}
+@media(max-width:600px){#leg{max-width:min(330px,calc(100vw - 76px));max-height:52vh}}
 .mk.flug .b{position:absolute;left:-17px;top:-10px;background:#111;color:#fff;font-size:11.5px;font-weight:700;padding:2px 5px;border-radius:4px;border:1.5px solid #fff;cursor:pointer}
 .mk.station .b{position:absolute;top:8px;transform:translateX(-50%);background:#fff;color:#111;font-size:12px;font-weight:700;padding:1px 6px;border-radius:999px;border:1.5px solid #333;white-space:nowrap;cursor:pointer}
 .mk.station .d{left:-3px;top:-3px;width:6px;height:6px;background:#333;border:0;box-shadow:none}
-.mk.praeg .l{left:0;top:-9px;transform:translateX(-50%);font-style:italic;font-weight:700;color:#8a3b12;font-size:12.5px;letter-spacing:.01em}
 .leaflet-popup-close-button{width:36px!important;height:36px!important;font-size:26px!important;line-height:34px!important;top:2px!important;right:2px!important}
 .leaflet-popup-content{margin-right:34px}
 .leaflet-popup-content .pi{display:block;width:100%;height:130px;object-fit:cover;border-radius:6px;margin:6px 0 6px;background:#e8eef0}
@@ -92,7 +101,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .leaflet-control-attribution{font-size:11px}
 #fail{position:fixed;inset:auto 12px 50% 12px;z-index:30;text-align:center;font-size:16px;display:none}
 @media(max-width:600px){header{padding:8px 8px 0;gap:6px}.top{width:100%;flex-wrap:nowrap;justify-content:space-between;padding:5px 5px 5px 10px}h1{font-size:16px;white-space:nowrap}h1 span{display:none}.seg button{padding:6px 9px;font-size:13.5px}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:0 2px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;font-size:13px;padding:6px 10px}}
-@media(prefers-reduced-motion:reduce){.leaflet-fade-anim .leaflet-popup,.leaflet-zoom-anim .leaflet-zoom-animated{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.leaflet-fade-anim .leaflet-popup,.mk .l{transition:none!important}}
 </style>
 </head>
 <body>
@@ -109,7 +118,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <button class="chip" data-c="ort" aria-pressed="true"><i style="background:#111"></i>Orte</button>
     <button class="chip" data-c="natur" aria-pressed="true"><i style="background:#1e6b3a"></i>Berge und Natur</button>
     <button class="chip" data-c="wasser" aria-pressed="true"><i style="background:#0a8fa8"></i>Strände</button>
-    <button class="chip" data-c="praeg" aria-pressed="true"><i style="background:#8a3b12"></i>Kulturen</button>
     <button class="chip" data-c="kultur" aria-pressed="true"><i style="background:#b0186b;border-radius:2px;transform:rotate(45deg) scale(.85)"></i>Sehenswertes</button>
     <button class="chip" data-c="station" aria-pressed="true"><i style="background:#fff;border:2px solid #333"></i>Messstationen</button>
     <button class="chip" data-c="markt" aria-pressed="true"><i style="background:#a86400;border-radius:2px"></i>Märkte</button>
@@ -120,7 +128,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   </div>
 </header>
 <div id="map" role="region" aria-label="Karte von La Réunion"></div>
-<aside id="leg"><details open><summary>Legende und Lesehilfe</summary><div class="in" id="legin"></div></details></aside>
+<aside id="leg"><details open><summary>Ausflüge und Infos</summary><div class="in" id="legin"></div></details></aside>
 <div id="note" role="status"></div>
 <p id="fail">Die Karte braucht beim Öffnen eine Internetverbindung (Kartenbibliothek Leaflet).</p>
 
@@ -241,17 +249,7 @@ const P=[
   {c:"kultur",n:"Rue de Paris",v:3,left:1,p:[-20.8808,55.4493],t:"Strasse mit kreolischen Villen in Saint-Denis, vom Barachois bis zum Jardin de l’État. Rund 1,5 km zu Fuss."},
   {c:"kultur",n:"Jardin de l’État",v:3,p:[-20.8869,55.4508],t:"Stadtpark mit alten Bäumen in Saint-Denis und dem Naturhistorischen Museum (laut OSM Di bis So 9.30-17.30 Uhr)."}
 ];
-// Kulturelle Prägung der Gegenden, grobe Einordnung
 const TAGE=[{"n": "Vulkan", "t": "Früh los, vor 7 Uhr am Pas de Bellecombe. Unterwegs Nez de Bœuf, Commerson, Plaine des Sables. Danach Cité du Volcan.", "b": [[-21.26, 55.55], [-21.19, 55.72]]}, {"n": "Maïdo und Westküste", "t": "Zum Sonnenaufgang auf den Maïdo, danach Lagune L’Ermitage, am Abend Cap La Houssaye. Am Freitag dazu der Markt in Saint-Paul.", "b": [[-21.11, 55.21], [-20.99, 55.41]]}, {"n": "Cilaos", "t": "Rund 400 Kurven ab Saint-Louis. Roche Merveilleuse, Cascade Bras Rouge oder Col du Taïbit. Nicht nach starkem Regen, wegen Steinschlag.", "b": [[-21.29, 55.39], [-21.09, 55.5]]}, {"n": "Salazie und Hell-Bourg", "t": "Voile de la Mariée, Hell-Bourg mit Villa Folio, dazu Aufstieg nach Bélouve.", "b": [[-21.09, 55.49], [-20.94, 55.67]]}, {"n": "Wilder Süden", "t": "Grande Anse, Manapany, Grand Galet, Cap Méchant, Pointe de la Table, Grand Brûlé. Bei Zeit weiter bis Notre-Dame des Laves.", "b": [[-21.4, 55.53], [-21.15, 55.84]]}, {"n": "Osten und Norden", "t": "Bassin La Paix, Takamaka, Temple du Colosse, Cascade Niagara und Saint-Denis. Hier regnet es am meisten, darum am Morgen.", "b": [[-21.11, 55.43], [-20.87, 55.76]]}];
-const PR=[
-  ["Malbar-Osten", [-20.975, 55.612], "Saint-André, Sainte-Suzanne und Bras-Panon: Zuckerrohr und viele farbige Tempel. Hier leben besonders viele Nachkommen der Arbeiter aus Südindien, auf Réunion «Malbars» genannt. Um den Jahreswechsel gibt es oft Feuerläufe, man kann in den Tempeln oder bei den Tourismusbüros danach fragen."],
-  ["Saint-Denis multikulturell", [-20.915, 55.452], "Moschee, chinesische und tamilische Tempel und Kathedrale liegen in der Hauptstadt wenige Strassen auseinander. Muslime mit Wurzeln in Gujarat heissen hier «Zarabes»."],
-  ["Zoreil-Westküste", [-21.063, 55.262], "Saint-Gilles, L’Ermitage und La Saline: Strände, Restaurants und viele Zugezogene aus Frankreich, auf Kreolisch «Zoreils». Touristischste und teuerste Ecke der Insel."],
-  ["Mafate, Zuflucht der Marrons", [-21.058, 55.402], "In die Talkessel flohen im 18. Jahrhundert entlaufene Sklaven, die Marrons. Mehrere Namen wie Mafate und Cilaos gehen auf das Madagassische zurück. In Mafate gibt es bis heute keine Strassen, versorgt wird per Helikopter."],
-  ["Kreolische Hochebenen", [-21.175, 55.59], "Plaine des Cafres und Plaine des Palmistes: Viehzucht, Käse und kühles Klima. Hier siedelten im 19. Jahrhundert viele arme weisse Bauernfamilien, auf Kreolisch «Yabs»."],
-  ["Städtischer Süden", [-21.305, 55.495], "Saint-Pierre, Saint-Louis und Le Tampon: sehr gemischt, mit Tempeln, Moscheen und Kirchen, lebendigen Märkten und dem besten Nachtleben im Süden."],
-  ["Wilder Süden", [-21.345, 55.7], "Saint-Joseph und Saint-Philippe: ländlich und kreolisch, mit Fischerei, Vanille und Vetiver. Am Sonntag kochen Familien am Strand oder am Fluss über dem Feuer."]
-];
 const MEDIA={"Saint-Denis": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/SaintDenisReunion005.JPG/500px-SaintDenisReunion005.JPG", "https://de.wikipedia.org/wiki/Saint-Denis_%28R%C3%A9union%29", "Wikipedia (de)"], "Saint-Paul": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/SaintPaul_Reunion.JPG/500px-SaintPaul_Reunion.JPG", "https://de.wikipedia.org/wiki/Saint-Paul_%28R%C3%A9union%29", "Wikipedia (de)"], "Saint-Gilles-les-Bains": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Saint-Gilles-vue-h%C3%A9lico.jpg/500px-Saint-Gilles-vue-h%C3%A9lico.jpg", "https://de.wikipedia.org/wiki/Saint-Gilles-les-Bains", "Wikipedia (de)"], "Saint-Leu": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/H%C3%B4tel-de-ville-de-Saint-Leu.JPG/500px-H%C3%B4tel-de-ville-de-Saint-Leu.JPG", "https://de.wikipedia.org/wiki/Saint-Leu_%28R%C3%A9union%29", "Wikipedia (de)"], "Étang-Salé": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/%C3%89tang-sal%C3%A9-les-bains-plage03.jpg/500px-%C3%89tang-sal%C3%A9-les-bains-plage03.jpg", "https://de.wikipedia.org/wiki/L%E2%80%99%C3%89tang-Sal%C3%A9", "Wikipedia (de)"], "Saint-Pierre": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Saint-Pierre97410h%C3%A9licoptere.jpg/500px-Saint-Pierre97410h%C3%A9licoptere.jpg", "https://de.wikipedia.org/wiki/Saint-Pierre_%28R%C3%A9union%29", "Wikipedia (de)"], "Le Tampon": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Eglise_tampon.jpg/500px-Eglise_tampon.jpg", "https://de.wikipedia.org/wiki/Le_Tampon", "Wikipedia (de)"], "Bourg-Murat": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Bourg-Murat.JPG/500px-Bourg-Murat.JPG", "https://fr.wikipedia.org/wiki/Bourg-Murat", "Wikipedia (fr)"], "Cilaos": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Cilaos.JPG/500px-Cilaos.JPG", "https://de.wikipedia.org/wiki/Cilaos", "Wikipedia (de)"], "Hell-Bourg": ["https://upload.wikimedia.org/wikipedia/commons/6/62/Hell_bourg_aerienne.jpg", "https://de.wikipedia.org/wiki/Hell-Bourg", "Wikipedia (de)"], "Plaine des Palmistes": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Plaine-des-Palmistes_TownHall.jpg/500px-Plaine-des-Palmistes_TownHall.jpg", "https://de.wikipedia.org/wiki/La_Plaine-des-Palmistes", "Wikipedia (de)"], "Saint-Benoît": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/H%C3%B4tel-de-ville-de-Saint-Beno%C3%AEt.JPG/500px-H%C3%B4tel-de-ville-de-Saint-Beno%C3%AEt.JPG", "https://de.wikipedia.org/wiki/Saint-Beno%C3%AEt_%28R%C3%A9union%29", "Wikipedia (de)"], "Sainte-Rose": ["", "https://de.wikipedia.org/wiki/Sainte-Rose_%28R%C3%A9union%29", "Wikipedia (de)"], "Saint-Philippe": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Cap-M%C3%A9chant-R%C3%A9union.JPG/500px-Cap-M%C3%A9chant-R%C3%A9union.JPG", "https://de.wikipedia.org/wiki/Saint-Philippe_%28R%C3%A9union%29", "Wikipedia (de)"], "Saint-Joseph": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Saint-Joseph%28Reunion%29_Church.jpg/500px-Saint-Joseph%28Reunion%29_Church.jpg", "https://de.wikipedia.org/wiki/Saint-Joseph_%28R%C3%A9union%29", "Wikipedia (de)"], "Saint-Louis": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Reunion_UsineDuGol_01.JPG/500px-Reunion_UsineDuGol_01.JPG", "https://de.wikipedia.org/wiki/Saint-Louis_%28R%C3%A9union%29", "Wikipedia (de)"], "Saint-André": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/H%C3%B4tel-de-ville-de-Saint-Andr%C3%A9.JPG/500px-H%C3%B4tel-de-ville-de-Saint-Andr%C3%A9.JPG", "https://de.wikipedia.org/wiki/Saint-Andr%C3%A9_%28R%C3%A9union%29", "Wikipedia (de)"], "Entre-Deux": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Entre_Deux.JPG/500px-Entre_Deux.JPG", "https://de.wikipedia.org/wiki/Entre-Deux", "Wikipedia (de)"], "Sainte-Suzanne": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/H%C3%B4tel-de-ville-de-Sainte-Suzanne.JPG/500px-H%C3%B4tel-de-ville-de-Sainte-Suzanne.JPG", "https://de.wikipedia.org/wiki/Sainte-Suzanne_%28R%C3%A9union%29", "Wikipedia (de)"], "Piton des Neiges": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Piton_des_Neiges1.JPG/500px-Piton_des_Neiges1.JPG", "https://de.wikipedia.org/wiki/Piton_des_Neiges", "Wikipedia (de)"], "Piton de la Fournaise": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Piton_de_La_Fournaise_-_Paysage_de_l%27%C3%AEle_de_La_R%C3%A9union.jpg/500px-Piton_de_La_Fournaise_-_Paysage_de_l%27%C3%AEle_de_La_R%C3%A9union.jpg", "https://fournaise.info/actus/", "Aktueller Stand auf fournaise.info"], "Pas de Bellecombe": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Blick_auf_den_Pas_de_Bellecombe-Jacob_%28cropped%29.jpg/500px-Blick_auf_den_Pas_de_Bellecombe-Jacob_%28cropped%29.jpg", "https://de.wikipedia.org/wiki/Pas_de_Bellecombe-Jacob", "Wikipedia (de)"], "Plaine des Sables": ["", "https://fr.wikipedia.org/wiki/Plaine_des_Sables", "Wikipedia (fr)"], "Piton Maïdo": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Le_Ma%C3%AFdo_-_Paysage_de_l%27%C3%AEle_de_La_R%C3%A9union.jpg/500px-Le_Ma%C3%AFdo_-_Paysage_de_l%27%C3%AEle_de_La_R%C3%A9union.jpg", "https://fr.wikipedia.org/wiki/Le_Ma%C3%AFdo", "Wikipedia (fr)"], "La Nouvelle": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/14-07-2011_Grand_B%C3%A9nare_%2826%29_Mafate_%28version_am%C3%A9lior%C3%A9e%29.jpg/500px-14-07-2011_Grand_B%C3%A9nare_%2826%29_Mafate_%28version_am%C3%A9lior%C3%A9e%29.jpg", "https://de.wikipedia.org/wiki/Cirque_de_Mafate", "Wikipedia (de)"], "Col des Bœufs": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Col-des-B%C5%93ufs-depuis-Petit-Col.jpg/500px-Col-des-B%C5%93ufs-depuis-Petit-Col.jpg", "https://fr.wikipedia.org/wiki/Col_des_B%C5%93ufs", "Wikipedia (fr)"], "Marla": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Marla_%40_Plaine_des_Tamarins_03.jpg/500px-Marla_%40_Plaine_des_Tamarins_03.jpg", "https://fr.wikipedia.org/wiki/Marla_(La_R%C3%A9union)", "Wikipedia (fr)"], "Col du Taïbit": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Col_du_Ta%C3%AFbit_%40_Cilaos.jpg/500px-Col_du_Ta%C3%AFbit_%40_Cilaos.jpg", "https://fr.wikipedia.org/wiki/Col_du_Ta%C3%AFbit", "Wikipedia (fr)"], "Bois Court, Grand Bassin": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Bois_Court_%40_Piton_Hyacinthe_05.jpg/500px-Bois_Court_%40_Piton_Hyacinthe_05.jpg", "https://fr.wikipedia.org/wiki/Bois_Court", "Wikipedia (fr)"], "Forêt de Bélouve": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Foret_de_Belouve01.jpg/500px-Foret_de_Belouve01.jpg", "https://fr.wikipedia.org/wiki/For%C3%AAt_de_B%C3%A9louve", "Wikipedia (fr)"], "Trou de Fer": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Trou-de-Fer.jpg/500px-Trou-de-Fer.jpg", "https://randomafate.app/sentiers-fermes/", "Gesperrte Wege prüfen"], "Roche Écrite": ["", "https://fr.wikipedia.org/wiki/Roche_%C3%89crite", "Wikipedia (fr)"], "Grand Brûlé": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/C%C3%B4te-Grand-Br%C3%BBl%C3%A9-R%C3%A9union.JPG/500px-C%C3%B4te-Grand-Br%C3%BBl%C3%A9-R%C3%A9union.JPG", "https://de.wikipedia.org/wiki/Grand_Br%C3%BBl%C3%A9", "Wikipedia (de)"], "Anse des Cascades": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Anse_des_Cascades_%40_Gros_Piton_Sainte-Rose_02.jpg/500px-Anse_des_Cascades_%40_Gros_Piton_Sainte-Rose_02.jpg", "https://fr.wikipedia.org/wiki/Anse_des_Cascades", "Wikipedia (fr)"], "Cap Méchant": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Cap_M%C3%A9chant_drone.jpg/500px-Cap_M%C3%A9chant_drone.jpg", "https://fr.wikipedia.org/wiki/Cap_M%C3%A9chant", "Wikipedia (fr)"], "Rivière Langevin": ["", "https://fr.wikipedia.org/wiki/Rivi%C3%A8re_Langevin", "Wikipedia (fr)"], "Boucan Canot": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Boucan_canot.jpg/500px-Boucan_canot.jpg", "https://de.wikipedia.org/wiki/Boucan_Canot", "Wikipedia (de)"], "Plage de l'Ermitage": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/L%27Ermitage_beach%2C_R%C3%A9union.jpg/500px-L%27Ermitage_beach%2C_R%C3%A9union.jpg", "https://de.wikipedia.org/wiki/Strand_von_L%E2%80%99Ermitage", "Wikipedia (de)"], "Plage de l'Étang-Salé": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/%C3%89tang-sal%C3%A9-les-bains-plage03.jpg/500px-%C3%89tang-sal%C3%A9-les-bains-plage03.jpg", "https://de.wikipedia.org/wiki/L%E2%80%99%C3%89tang-Sal%C3%A9", "Wikipedia (de)"], "Grande Anse": ["", "https://fr.wikipedia.org/wiki/Grande_Anse_(La_R%C3%A9union)", "Wikipedia (fr)"], "Plage du Tremblet": ["", "https://fr.wikipedia.org/wiki/Le_Tremblet", "Wikipedia (fr)"], "RUN": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/RUN_airport.jpg/500px-RUN_airport.jpg", "https://de.wikipedia.org/wiki/Flughafen_R%C3%A9union", "Wikipedia (de)"], "ZSE": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pierrefond.JPG/500px-Pierrefond.JPG", "https://de.wikipedia.org/wiki/Flughafen_Pierrefonds", "Wikipedia (de)"], "La Fenêtre (Les Makes)": ["", "https://fr.wikipedia.org/wiki/Les_Makes", "Wikipedia (fr)"], "Cratère Commerson": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/La_R%C3%A9union_Crat%C3%A8re_Commerson.jpg/500px-La_R%C3%A9union_Crat%C3%A8re_Commerson.jpg", "https://de.wikipedia.org/wiki/Commerson-Krater", "Wikipedia (de)"], "Cascade Niagara": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Niagara_falls_%28Reunion_Island%29.jpg/500px-Niagara_falls_%28Reunion_Island%29.jpg", "https://de.wikipedia.org/wiki/Cascade_Niagara", "Wikipedia (de)"], "Cascade de Grand Galet": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cascade_Langevin.jpg/500px-Cascade_Langevin.jpg", "https://de.wikipedia.org/wiki/Cascade_Grand-Galet", "Wikipedia (de)"], "Grand Étang": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Grand_Etang_-_Ile_de_la_R%C3%A9union.JPG/500px-Grand_Etang_-_Ile_de_la_R%C3%A9union.JPG", "https://fr.wikipedia.org/wiki/Grand_%C3%89tang_(La_R%C3%A9union)", "Wikipedia (fr)"], "Bassin La Paix": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/BassinLaPaix-amont.JPG/500px-BassinLaPaix-amont.JPG", "https://fr.wikipedia.org/wiki/Bassin_la_Paix", "Wikipedia (fr)"], "Roche Merveilleuse": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/PanoramaCilaosFromRocheMerveilleuse.jpg/500px-PanoramaCilaosFromRocheMerveilleuse.jpg", "https://fr.wikipedia.org/wiki/Roche_Merveilleuse", "Wikipedia (fr)"], "Forêt de Bébour": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/ForetDeBebour%28Fanjans%29.JPG/500px-ForetDeBebour%28Fanjans%29.JPG", "https://fr.wikipedia.org/wiki/For%C3%AAt_de_B%C3%A9bour", "Wikipedia (fr)"], "Pointe au Sel": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/R%C3%A9union_Saint-Leu_Stella%26PointeAuSel.jpg/500px-R%C3%A9union_Saint-Leu_Stella%26PointeAuSel.jpg", "https://de.wikipedia.org/wiki/Pointe_au_Sel", "Wikipedia (de)"], "Cap La Houssaye": ["", "https://fr.wikipedia.org/wiki/Cap_la_Houssaye", "Wikipedia (fr)"], "Pointe de la Table": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Quai_de_Limon_pointe_de_la_Table_09.jpg/500px-Quai_de_Limon_pointe_de_la_Table_09.jpg", "https://fr.wikipedia.org/wiki/Pointe_de_la_Table", "Wikipedia (fr)"], "Puits Arabe": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Puits-Arabe.JPG/500px-Puits-Arabe.JPG", "https://fr.wikipedia.org/wiki/Puits_Arabe", "Wikipedia (fr)"], "Kélonia": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/L%27entr%C3%A9e_de_K%C3%A9lonia.jpg/500px-L%27entr%C3%A9e_de_K%C3%A9lonia.jpg", "https://de.wikipedia.org/wiki/K%C3%A9lonia", "Wikipedia (de)"], "Musée Stella Matutina": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Fr_reunion_musee-stella-matutina_entree_20061009.JPG/500px-Fr_reunion_musee-stella-matutina_entree_20061009.JPG", "https://de.wikipedia.org/wiki/Museum_Stella_Matutina", "Wikipedia (de)"], "Jardin botanique Mascarin": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Latanier-rouge-Mascarin.jpg/500px-Latanier-rouge-Mascarin.jpg", "https://de.wikipedia.org/wiki/Conservatoire_botanique_national_de_Mascarin", "Wikipedia (de)"], "Jardin d'Eden": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/FRUIT_A_PAIN.jpg/500px-FRUIT_A_PAIN.jpg", "https://de.wikipedia.org/wiki/Jardin_d%E2%80%99%C3%89den", "Wikipedia (de)"], "Musée de Villèle": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Vill%C3%A8le1.jpg/500px-Vill%C3%A8le1.jpg", "https://de.wikipedia.org/wiki/Mus%C3%A9e_de_Vill%C3%A8le", "Wikipedia (de)"], "Cimetière marin": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Marine_Cemetery_of_Saint-Paul_%28R%C3%A9union_Island%29.jpg/500px-Marine_Cemetery_of_Saint-Paul_%28R%C3%A9union_Island%29.jpg", "https://fr.wikipedia.org/wiki/Cimeti%C3%A8re_marin_de_Saint-Paul", "Wikipedia (fr)"], "Cité du Volcan": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Cit%C3%A9_du_Volcan.jpg/500px-Cit%C3%A9_du_Volcan.jpg", "https://fr.wikipedia.org/wiki/Cit%C3%A9_du_Volcan", "Wikipedia (fr)"], "Villa Folio": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Maison_Folio.jpg/500px-Maison_Folio.jpg", "https://de.wikipedia.org/wiki/Villa_Folio", "Wikipedia (de)"], "Notre-Dame des Laves": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/%C3%89glise_Notre-Dame-des-Laves_%40_Piton_Sainte-Rose_05.jpg/500px-%C3%89glise_Notre-Dame-des-Laves_%40_Piton_Sainte-Rose_05.jpg", "https://de.wikipedia.org/wiki/Notre-Dame-des-Laves", "Wikipedia (de)"], "Pont suspendu Rivière de l'Est": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Pont_RiviereDeL%27Est.jpg/500px-Pont_RiviereDeL%27Est.jpg", "https://de.wikipedia.org/wiki/Pont_suspendu_de_la_Rivi%C3%A8re_de_l%E2%80%99Est", "Wikipedia (de)"], "Jardin des Parfums et des Épices": ["", "https://fr.wikipedia.org/wiki/Jardin_des_parfums_et_des_%C3%A9pices", "Wikipedia (fr)"], "Temple du Colosse": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Temple-du-Colosse.JPG/500px-Temple-du-Colosse.JPG", "https://fr.wikipedia.org/wiki/Temple_du_Colosse", "Wikipedia (fr)"], "Domaine du Grand Hazier": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/GrandHazierEntree.jpg/500px-GrandHazierEntree.jpg", "https://de.wikipedia.org/wiki/Domaine_du_Grand_Hazier", "Wikipedia (de)"], "Moschee Noor-e-Islam": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Noor-al-islam.jpg/500px-Noor-al-islam.jpg", "https://de.wikipedia.org/wiki/Noor-e-Islam-Moschee", "Wikipedia (de)"], "Rue de Paris": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Mairie-saint-denis.JPG/500px-Mairie-saint-denis.JPG", "https://fr.wikipedia.org/wiki/Rue_de_Paris_(La_R%C3%A9union)", "Wikipedia (fr)"], "Jardin de l’État": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Saint-Denis_Reunion_Jardin_de_lEtat_dsc07300.jpg/500px-Saint-Denis_Reunion_Jardin_de_lEtat_dsc07300.jpg", "https://fr.wikipedia.org/wiki/Jardin_de_l%27%C3%89tat", "Wikipedia (fr)"], "Maïdo: Grand Bénare und Roche Plate": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Reunion_Mafate_Marla_GrandB%C3%A9nard_dykes.JPG/500px-Reunion_Mafate_Marla_GrandB%C3%A9nard_dykes.JPG", "https://fr.wikipedia.org/wiki/Grand_B%C3%A9nare", "Wikipedia (fr)"], "Piton des Neiges ab Le Bloc": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Refuge_de_la_Caverne-Dufour_%40_Sentier_du_Bloc_07.jpg/500px-Refuge_de_la_Caverne-Dufour_%40_Sentier_du_Bloc_07.jpg", "https://fr.wikipedia.org/wiki/Refuge_de_la_Caverne-Dufour", "Wikipedia (fr)"], "Vulkan: Formica Léo und Cratère Caubet": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Formica_Leo_%40_Rempart_de_Bellecombe.jpg/500px-Formica_Leo_%40_Rempart_de_Bellecombe.jpg", "https://fournaise.info/actus/", "Aktueller Stand auf fournaise.info"], "Grand Bassin": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Grand-Bassin-R%C3%A9union.JPG/500px-Grand-Bassin-R%C3%A9union.JPG", "https://fr.wikipedia.org/wiki/Grand_Bassin_(La_R%C3%A9union)", "Wikipedia (fr)"], "Wildwasser Marsouins": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Rivi%C3%A8re_des_Marsouins.jpg/500px-Rivi%C3%A8re_des_Marsouins.jpg", "https://fr.wikipedia.org/wiki/Rivi%C3%A8re_des_Marsouins", "Wikipedia (fr)"], "Hell-Bourg - Bélouve": ["", "https://randomafate.app/sentiers-fermes/", "Gesperrte Wege prüfen"], "Col des Bœufs: La Nouvelle": ["", "https://randomafate.app/sentiers-fermes/", "Gesperrte Wege prüfen"], "Roche Écrite ab Mamode Camp": ["", "https://randomafate.app/sentiers-fermes/", "Gesperrte Wege prüfen"]};
 const media=n=>{const m=MEDIA[n]; if(!m) return ['',''];
   return [m[0]?`<img class="pi" src="${esc(m[0])}" alt="" loading="lazy" onerror="this.remove()">`:'', `<a class="pl" href="${esc(m[1])}" target="_blank" rel="noopener">${esc(m[2])} ↗</a>`]};
@@ -346,15 +344,34 @@ function render(mode){
 
 const mapEl=document.getElementById('map');
 const B=[[S,W],[N,E]];
-const map=L.map(mapEl,{zoomControl:false,minZoom:9,maxZoom:15,zoomSnap:0.25,maxBounds:[[S-0.6,W-1.0],[N+0.6,E+1.0]]});
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const map=L.map(mapEl,{zoomControl:false,maxZoom:15,zoomSnap:0,scrollWheelZoom:false,bounceAtZoomLimits:false,zoomAnimation:!ruhig,maxBounds:L.latLngBounds(B).pad(4)});
 L.control.zoom({position:'bottomright'}).addTo(map);
 const hdrH=()=>Math.round(document.querySelector('header').getBoundingClientRect().bottom)+12;
 L.Popup.prototype.options.autoPanPaddingTopLeft=L.point(innerWidth>=900?380:10,hdrH());
 addEventListener('resize',()=>{L.Popup.prototype.options.autoPanPaddingTopLeft=L.point(innerWidth>=900?380:10,hdrH())});
 map.attributionControl.setPrefix(false);
 map.attributionControl.addAttribution('Orte OpenStreetMap · Höhen SRTM (OpenTopoData) · Klima Météo-France · Bilder Wikimedia Commons');
+// Weiter hinaus als bis zur ganzen Insel geht es nicht
+const grenze=()=>map.setMinZoom(map.getBoundsZoom(B,false,L.point(innerWidth>=900?388:16,innerWidth<600?108:104))-0.3);
 const fit=()=>map.fitBounds(B,{paddingTopLeft:[innerWidth>=900?380:8,innerWidth<600?100:96],paddingBottomRight:[8,8]});
-fit();
+fit(); grenze();
+// Mausrad und Trackpad: stufenlos zum Zeiger hin
+let ziel=null, zeiger, anker;
+function radLauf(){
+  const z0=map.getZoom(), z=ruhig||Math.abs(ziel-z0)<0.01?ziel:z0+(ziel-z0)*0.3;
+  map._move(map.unproject(map.project(anker,z).subtract(zeiger.subtract(map.getSize().divideBy(2))),z),z,{pinch:true,round:false});
+  if(z===ziel){ziel=null;map._moveEnd(true)} else requestAnimationFrame(radLauf);
+}
+mapEl.addEventListener('wheel',e=>{
+  if(e.target.closest('.leaflet-popup')) return;
+  e.preventDefault();
+  const px=e.deltaMode===1?e.deltaY*20:e.deltaY, neu=ziel===null;
+  if(neu){map._stop();map._moveStart(true,false)}
+  zeiger=map.mouseEventToContainerPoint(e); anker=map.containerPointToLatLng(zeiger);
+  ziel=Math.min(map.getMaxZoom(),Math.max(map.getMinZoom(),(neu?map.getZoom():ziel)-px*(e.ctrlKey?0.0144:0.004)));
+  if(neu) requestAnimationFrame(radLauf);
+},{passive:false});
 const tiles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Kacheln © Esri'});
 const ov=L.imageOverlay(render('land'),B,{interactive:false}).addTo(map);
 let mode='land', detail=false;
@@ -403,7 +420,7 @@ const XG={markt:'Grösse',sport:'Einordnung',wandern:'Andrang (Schätzung)'};
 const XW={markt:'Wann',sport:'Angebot',wandern:'Tour'};
 const div=(cls,html)=>L.divIcon({className:'mk '+cls,html,iconSize:[0,0]});
 const groups={};
-for(const c of ['ort','natur','wasser','praeg','kultur','markt','sport','wandern','station','flug']) groups[c]=L.layerGroup().addTo(map);
+for(const c of ['ort','natur','wasser','kultur','markt','sport','wandern','station','flug']) groups[c]=L.layerGroup().addTo(map);
 
 for(const q of P){
   let icon;
@@ -430,46 +447,62 @@ for(const s of ST){
     <tr><td>Regentage</td><td>${kom(s.rt[0])}</td><td>${kom(s.rt[1])}</td></tr></table>
     <a href="https://donneespubliques.meteofrance.fr/FichesClim/FICHECLIM_${s.id}.pdf" target="_blank" rel="noopener">Klimablatt (PDF)</a>`,{maxWidth:280}).addTo(groups.station);
 }
-for(const [n,p,t] of PR) L.marker(p,{icon:div('praeg',`<span class="l v2">${esc(n)}</span>`),title:n,keyboard:true,zIndexOffset:-50}).bindPopup(`<b class="t">${esc(n)}</b>${esc(t)}<div class="cli">Grobe Einordnung. Fast überall leben alle Gruppen nebeneinander.</div>`,{maxWidth:280}).addTo(groups.praeg);
 for(const [n,p] of AREAS) L.marker(p,{icon:L.divIcon({className:'area',html:esc(n),iconSize:[0,0]}),interactive:false,keyboard:false}).addTo(map);
 
-map.on('click',e=>{
+// Kurz warten, damit Doppeltippen nur zoomt und kein Popup öffnet
+let tipp;
+map.on('dblclick zoomstart',()=>clearTimeout(tipp));
+map.on('click',e=>{clearTimeout(tipp);tipp=setTimeout(()=>hier(e),280)});
+function hier(e){
   const {lat,lng}=e.latlng, z=bil(Zg,lat,lng);
   if(bil(Mg,lat,lng)<0.5) return;
   L.popup({maxWidth:260}).setLatLng(e.latlng).setContent(`<b class="t">Hier ca. ${Math.round(z/10)*10} m ü. M.</b>${climLine(lat,lng)}<div class="cli">Höhe aus einem Raster von rund 550 m, Werte auf etwa ±2 °C.</div>`).openOn(map);
-});
-const zx=()=>{const z=map.getZoom(); mapEl.classList.toggle('z10',z>=10); mapEl.classList.toggle('z11',z>=11)};
+}
+const zx=()=>{const z=map.getZoom(); mapEl.classList.toggle('z10',z>=10)};
 map.on('zoomend',zx); zx();
 
 const legin=document.getElementById('legin');
 const sw=c=>`<span class="sw" style="background:${rgb(c)}"></span>`;
+let tour=null;
 function legend(){
   let h='';
   if(mode==='regen') h=`<h2>Regen Dezember und Januar</h2><div class="cl">${RC.map(k=>`${sw(k.c)}<span><b>${k.n}</b>${k.t}</span>`).join('')}</div><p style="margin:0 0 6px">Zahl bei den Messstationen: mittlerer Regen pro Monat (Dez und Jan gemittelt). Tippen zeigt die Messwerte.</p>`;
   else if(mode==='temp') h=`<h2>Temperatur Dezember und Januar</h2><div class="cl">${TC.map(k=>`${sw(k.c)}<span><b>${k.n}</b>${k.t}</span>`).join('')}</div>`;
-  else if(detail) h=`<h2>Karte</h2><p style="margin:0 0 6px">Grundkarte Esri World Topo mit Relief, Wald, Siedlungen und Strassen. Unter Regen und Temperatur liegt sie halb durchsichtig darunter. Ohne Internet oder im Claude-Link zeigt die Karte ein eigenes Relief.</p>`;
-  else h=`<h2>Relief</h2><p style="margin:0 0 6px">Höhenlinien alle 500 m. Höchster Punkt ist der Piton des Neiges mit 3070 m.</p>`;
-  h+=`<h2>Ideen für Tagesausflüge</h2><div class="tour">${TAGE.map((k,i)=>`<button data-tour="${i}"><b>${esc(k.n)}</b><span>${esc(k.t)}</span></button>`).join('')}</div>
-    <h2>So liest du die Karte</h2><ul>
-    <li>Strände: gefüllter Punkt heisst Baden erlaubt, in einer Lagune, einer Netzzone oder einem Felsbecken. Leerer Punkt heisst Baden verboten. Sonst gilt im 300-m-Streifen das Badeverbot wegen Haien. Vor Ort zählen Flaggen und Schilder, Netzzonen sind manchmal geschlossen.</li>
-    <li>Der Passat kommt aus Ost-Südost. Osten und Hochland sind nass, Westen und Süden liegen im Windschatten und sind trocken und sonnig.</li>
-    <li>In den Bergen ziehen oft schon am Vormittag Wolken auf, darum früh starten. Pro 100 m Höhe wird es rund 0,6 °C kühler.</li>
-    <li>Der Januar ist an den Messstationen rund doppelt so nass wie der Dezember. Nach starkem Regen Flüsse und Schluchten meiden.</li>
-    <li>Tippen auf einen Punkt der Insel zeigt Höhe und Schätzwerte.</li>
-    <li>Knopf mit dem Fadenkreuz unten rechts: zeigt deinen Standort als blauen Punkt. Nochmals tippen zentriert, in der Mitte schaltet es aus. Der Standort bleibt auf deinem Gerät.</li>
-    <li>Violette Raute: Sehenswertes wie Museen, Gärten und Tempel. Braune Schrift in Schräglage: kulturelle Prägung einer Gegend.</li>
-    <li>M Märkte, S Wassersport und Abenteuer, W Wandern. Das Popup sagt, wie gut die Angaben belegt sind.</li></ul>
-    <h2>Vor der Tour prüfen</h2><ul>
+  else if(!detail) h=`<p style="margin:0 0 8px">Eigenes Relief, Höhenlinien alle 500 m.</p>`;
+  h+=`<div class="tour" role="group" aria-label="Tagesausflüge">${TAGE.map((k,i)=>`<button data-tour="${i}" aria-pressed="${i===tour}">${esc(k.n)}</button>`).join('')}</div><p id="tt" aria-live="polite">${tour===null?'':esc(TAGE[tour].t)}</p>
+    <details name="inf"><summary>Baden und Zeichen</summary><ul>
+    <li><span class="pk"></span>Baden erlaubt: Lagune, Netzzone oder Felsbecken. Netzzonen sind manchmal geschlossen.</li>
+    <li><span class="pk leer"></span>Baden verboten. Wegen Haien gilt das Verbot überall sonst bis 300 m vor der Küste.</li>
+    <li>Vor Ort zählen Flaggen und Schilder.</li>
+    <li>M Markt, S Wassersport und Abenteuer, W Wandern</li>
+    <li>Tippen auf die Insel zeigt Höhe und Klima an der Stelle.</li>
+    <li>Fadenkreuz: zeigt deinen Standort. Nochmals tippen zentriert, danach schaltet es aus. Der Standort bleibt auf deinem Gerät.</li></ul></details>
+    <details name="inf"><summary>Wetter</summary><ul>
+    <li>Westen und Süden trocken und sonnig, Osten und Hochland nass.</li>
+    <li>In den Bergen früh starten, am Vormittag ziehen oft Wolken auf.</li>
+    <li>Januar rund doppelt so nass wie Dezember. Nach starkem Regen Flüsse und Schluchten meiden.</li></ul></details>
+    <details name="inf"><summary>Vor der Tour prüfen</summary><ul>
     <li><a href="https://fournaise.info/actus/" target="_blank" rel="noopener">Vulkan: Stufe und Zugang</a></li>
-    <li><a href="https://randomafate.app/sentiers-fermes/" target="_blank" rel="noopener">Gesperrte Wege nach ONF</a>, am 24.12. waren es 58</li>
-    <li><a href="https://meteofrance.re/fr" target="_blank" rel="noopener">Wetter und Zyklonwarnung</a>. Notruf 112, Bergrettung (PGHM) über 112.</li></ul>
-    <h2>Bevölkerung und Kulturen</h2><p style="margin:0 0 6px">Die Menschen haben Wurzeln in Madagaskar, Ostafrika, Südindien, Gujarat, China und Frankreich. Eine offizielle Statistik nach Herkunft gibt es nicht. Im Alltag spricht man Kreolisch, Amtssprache ist Französisch. Die Musik der Insel sind Maloya, seit 2009 immaterielles Kulturerbe der UNESCO, und Séga. Der 20. Dezember erinnert als Feiertag an das Ende der Sklaverei 1848.</p>
-    <p class="src">Die Klimazonen sind eine grobe Schätzung aus 9 Messstationen von Météo-France (Mittel 1991 bis 2020), weiteren Schätzwerten, Höhe und Windseite. Öffnungszeiten aus OpenStreetMap, an Feiertagen oft anders. Stand der Karte 26.12.2026.</p>`;
+    <li><a href="https://randomafate.app/sentiers-fermes/" target="_blank" rel="noopener">Gesperrte Wege</a></li>
+    <li><a href="https://meteofrance.re/fr" target="_blank" rel="noopener">Wetter und Zyklonwarnung</a></li>
+    <li>Notruf und Bergrettung: <a href="tel:112">112</a></li></ul></details>
+    <details name="inf"><summary>Über Insel und Karte</summary>
+    <p style="margin:0 0 6px">Amtssprache ist Französisch, im Alltag spricht man Kreolisch. Die Menschen haben Wurzeln in Madagaskar, Ostafrika, Indien, China und Frankreich. Musik der Insel: Maloya und Séga.</p>
+    <p class="src">Klima geschätzt aus 9 Messstationen von Météo-France (1991 bis 2020), Höhe und Windseite. Öffnungszeiten aus OpenStreetMap, an Feiertagen oft anders. Ohne Internet erscheint ein eigenes Relief. Stand 26.12.2026.</p></details>`;
   legin.innerHTML=h;
-  for(const bt of legin.querySelectorAll('[data-tour]')) bt.addEventListener('click',()=>{if(innerWidth<900) document.querySelector('#leg details').open=false; map.fitBounds(TAGE[bt.dataset.tour].b,{paddingTopLeft:[innerWidth>=900?390:20,hdrH()+10],paddingBottomRight:[60,40]})});
+  for(const bt of legin.querySelectorAll('[data-tour]')) bt.addEventListener('click',()=>{
+    const i=+bt.dataset.tour, breit=innerWidth>=900;
+    tour=tour===i?null:i; legend();
+    if(tour===null) return fit();
+    map.closePopup();
+    map.fitBounds(TAGE[i].b,{paddingTopLeft:[breit?390:14,hdrH()],paddingBottomRight:[breit?70:14,breit?20:innerHeight-document.getElementById('leg').getBoundingClientRect().top+10]});
+  });
 }
 legend();
 if(innerWidth<900) document.querySelector('#leg details').open=false;
+
+// Auf dem Handy macht das Infofeld Platz, sobald ein Popup aufgeht
+map.on('popupopen',()=>{if(innerWidth<900) document.querySelector('#leg details').open=false});
 
 function apply(){
   ov.setUrl(render(mode));
@@ -480,7 +513,7 @@ function apply(){
   legend(); declutter();
 }
 // Beschriftungen entflechten: wichtigste zuerst, bei Überlappung Seite wechseln, sonst ausblenden
-const PRIO={flug:0,praeg:2,ort:2,wasser:3,natur:4,kultur:5,sport:6,wandern:7,markt:8,station:9};
+const PRIO={flug:0,ort:2,wasser:3,natur:4,kultur:5,sport:6,wandern:7,markt:8,station:9};
 function declutter(){
   const ms=[...mapEl.querySelectorAll('.leaflet-marker-pane .mk')];
   const items=[], boxes=[];
@@ -488,21 +521,22 @@ function declutter(){
     const ic=m.querySelector('.b,.d'); if(ic){const r=ic.getBoundingClientRect(); if(r.width) boxes.push(r)}
     const l=m.querySelector('.l'); if(!l) continue;
     if(l.dataset.left0===undefined) l.dataset.left0=l.classList.contains('left')?'1':'';
-    l.classList.remove('hid'); l.classList.toggle('left',!!l.dataset.left0);
+    l.classList.toggle('left',!!l.dataset.left0);
     if(getComputedStyle(l).display==='none') continue;
     const c=[...m.classList].find(k=>k in PRIO), v=+((l.className.match(/v(\d)/)||[,3])[1]);
-    items.push({l,ic,p:v*10+PRIO[c],praeg:c==='praeg'});
+    if(v>2&&map.getZoom()<10.5){l.classList.add('hid'); continue}
+    items.push({l,ic,p:v*10+PRIO[c]});
   }
   items.sort((a,b)=>a.p-b.p);
-  const placed=[], pad=2;
-  const hit=r=>placed.some(q=>r.left<q.right+pad&&r.right>q.left-pad&&r.top<q.bottom+pad&&r.bottom>q.top-pad)||boxes.some(q=>q!==null&&r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top);
+  const placed=[], pad=Math.max(2,Math.min(26,(12.3-map.getZoom())*20));
+  // In der Übersicht keine am Rand abgeschnittenen Namen
+  const hit=r=>(pad>12&&(r.left<4||r.right>innerWidth-4))||placed.some(q=>r.left<q.right+pad&&r.right>q.left-pad&&r.top<q.bottom+pad&&r.bottom>q.top-pad)||boxes.some(q=>q!==null&&r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top);
   for(const it of items){
     const own=it.ic&&it.ic.getBoundingClientRect(); const bx=boxes.filter(q=>!own||q.left!==own.left||q.top!==own.top); const sv=boxes.splice(0,boxes.length,...bx);
     let r=it.l.getBoundingClientRect();
-    if(it.praeg){const lab=placed.some(q=>r.left<q.right+4&&r.right>q.left-4&&r.top<q.bottom+4&&r.bottom>q.top-4); if(lab) it.l.classList.add('hid'); else placed.push(r); continue}
     if(hit(r)){it.l.classList.toggle('left'); r=it.l.getBoundingClientRect();
       if(hit(r)){it.l.classList.toggle('left'); it.l.classList.add('hid'); boxes.splice(0,boxes.length,...sv); continue}}
-    placed.push(r); boxes.splice(0,boxes.length,...sv);
+    it.l.classList.remove('hid'); placed.push(r); boxes.splice(0,boxes.length,...sv);
   }
 }
 map.on('zoomend moveend',()=>requestAnimationFrame(declutter));
@@ -570,7 +604,7 @@ iBtn.addEventListener('click',()=>{
 });
 // War der Standort beim letzten Mal an, gleich wieder zeigen, ohne die Ansicht zu verschieben
 try{if(localStorage.getItem('re-standort')) standortAn(false)}catch(e){}
-addEventListener('resize',()=>map.invalidateSize());
+addEventListener('resize',()=>{map.invalidateSize();grenze()});
 }
 }
 </script>
