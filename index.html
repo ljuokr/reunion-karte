@@ -24,7 +24,11 @@ h1 span{font-weight:400;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .chips{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
 .chip{font:inherit;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 11px;min-height:34px;background:var(--bg);color:var(--ink);box-shadow:0 2px 10px rgba(20,30,40,.16);cursor:pointer}
-.chip[aria-pressed=false]{opacity:.5}
+.chip[aria-pressed] i{display:flex;align-items:center;justify-content:center}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink),0 2px 10px rgba(20,30,40,.16)}
+.chip[aria-pressed=true] i{width:16px;height:16px;border-radius:4px!important;transform:none!important}
+.chip[aria-pressed=true] i::before{content:"";width:4px;height:8px;margin-top:-2px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.chip[data-c=station][aria-pressed=true] i::before,#detail[aria-pressed=true] i::before{border-color:#111}
 .chip[hidden]{display:none}
 .chip i{box-shadow:0 0 0 1px light-dark(transparent,rgba(255,255,255,.55));width:11px;height:11px;border-radius:50%;flex:none}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -72,7 +76,6 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ichbtn[aria-pressed=true]{background:#1a66d6;color:#fff}
 .ich{position:relative;width:0;height:0}
 .ich .p{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#1a66d6;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.4);box-sizing:border-box}
-.fern .mk.schnorchel .b{left:-6px!important;top:-6px!important;width:12px!important;height:12px!important}.fern .mk.schnorchel svg{display:none}
 /* Marker */
 .mk{position:relative;width:0;height:0}
 .mk .d{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
@@ -96,6 +99,8 @@ header{touch-action:pan-x}.leaflet-control button,.leaflet-control a{touch-actio
 .mk.markt .b{background:#a86400}.mk.sport .b{background:#1f4fd1}.mk.schnorchel .b{background:#00677a}.mk.wandern .b{background:#6d3fa8}.mk.essen .b{background:#b3261e}.mk.essen.alt .b{border-radius:50%}
 .fern .mk.wandern .b,.fern .mk.essen .b{left:-6px;top:-6px;width:12px;height:12px;font-size:0;border-width:1.5px;border-radius:50%}.fern .mk.essen .b{left:-4px;top:-4px;width:8px;height:8px;border-width:1px}.fern .mk.wandern .b::before,.fern .mk.essen .b::before{content:"";position:absolute;inset:-5px}
 .mk.markt .l,.mk.sport .l,.mk.schnorchel .l,.mk.wandern .l,.mk.essen .l{left:12px}.mk.markt .l.left,.mk.sport .l.left,.mk.schnorchel .l.left,.mk.wandern .l.left,.mk.essen .l.left{left:auto;right:12px}
+.weit .mk.schnorchel .b{left:-12px;top:-12px;width:24px;height:24px;border-width:2px;border-radius:6px}.weit .mk.schnorchel svg{width:17px;height:17px}.weit .mk.schnorchel .l{left:16px}.weit .mk.schnorchel .l.left{left:auto;right:16px}
+.weit .mk.schnorchel.bund .b{left:-20px;width:40px;gap:3px;font-size:14px}.weit .mk.bund .l{left:24px}.weit .mk.bund .l.left{left:auto;right:24px}
 .ort .q{display:block;margin-top:7px}
 .ort .fn{font-size:12px;color:var(--muted)}
 .scroll{overflow-x:auto}
@@ -133,20 +138,21 @@ header{touch-action:pan-x}.leaflet-control button,.leaflet-control a{touch-actio
       <button data-m="temp" aria-pressed="false">Temperatur</button>
     </div>
   </div>
-  <div class="chips" role="group" aria-label="Touren, Infos und Ebenen">
+  <div class="chips" role="group" aria-label="Touren, Infos und Auswahl. Ohne Auswahl ist alles sichtbar">
     <button class="chip akt" data-blatt="touren" aria-expanded="false" aria-controls="blatt">Touren</button>
     <button class="chip akt" data-blatt="info" aria-expanded="false" aria-controls="blatt">Info</button>
-    <button class="chip" data-c="wandern" aria-pressed="true"><i style="background:#6d3fa8;border-radius:2px"></i>Wandern</button>
-    <button class="chip" data-c="ort" aria-pressed="true"><i style="background:#111"></i>Orte</button>
-    <button class="chip" data-c="natur" aria-pressed="true"><i style="background:#1e6b3a"></i>Natur</button>
-    <button class="chip" data-c="wasser" aria-pressed="true"><i style="background:#0a8fa8"></i>Strände</button>
-    <button class="chip" data-c="schnorchel" aria-pressed="true"><i style="background:#00677a;border-radius:2px"></i>Schnorcheln</button>
-    <button class="chip" data-c="kultur" aria-pressed="true"><i style="background:#b0186b;border-radius:2px;transform:rotate(45deg) scale(.85)"></i>Sehenswertes</button>
-    <button class="chip" data-c="station" aria-pressed="true"><i style="background:#fff;border:2px solid #333"></i>Messstationen</button>
-    <button class="chip" data-c="markt" aria-pressed="true"><i style="background:#a86400;border-radius:2px"></i>Märkte</button>
-    <button class="chip" data-c="sport" aria-pressed="true"><i style="background:#1f4fd1;border-radius:2px"></i>Sport</button>
-    <button class="chip" data-c="essen" aria-pressed="true"><i style="background:#b3261e;border-radius:2px"></i>Restaurants</button>
-    <button class="chip" data-c="flug" aria-pressed="true"><i style="background:#111;border-radius:2px"></i>Flughäfen</button>
+    <button class="chip" id="alles" aria-pressed="true"><i style="background:#555;border-radius:2px"></i>Alles</button>
+    <button class="chip" data-c="wandern" aria-pressed="false"><i style="background:#6d3fa8;border-radius:2px"></i>Wandern</button>
+    <button class="chip" data-c="schnorchel" aria-pressed="false"><i style="background:#00677a;border-radius:2px"></i>Schnorcheln</button>
+    <button class="chip" data-c="ort" aria-pressed="false"><i style="background:#111"></i>Orte</button>
+    <button class="chip" data-c="natur" aria-pressed="false"><i style="background:#1e6b3a"></i>Natur</button>
+    <button class="chip" data-c="wasser" aria-pressed="false"><i style="background:#0a8fa8"></i>Strände</button>
+    <button class="chip" data-c="kultur" aria-pressed="false"><i style="background:#b0186b;border-radius:2px;transform:rotate(45deg) scale(.85)"></i>Sehenswertes</button>
+    <button class="chip" data-c="station" aria-pressed="false"><i style="background:#fff;border:2px solid #333"></i>Messstationen</button>
+    <button class="chip" data-c="markt" aria-pressed="false"><i style="background:#a86400;border-radius:2px"></i>Märkte</button>
+    <button class="chip" data-c="sport" aria-pressed="false"><i style="background:#1f4fd1;border-radius:2px"></i>Sport</button>
+    <button class="chip" data-c="essen" aria-pressed="false"><i style="background:#b3261e;border-radius:2px"></i>Restaurants</button>
+    <button class="chip" data-c="flug" aria-pressed="false"><i style="background:#111;border-radius:2px"></i>Flughäfen</button>
     <button class="chip" id="detail" aria-pressed="true"><i style="background:linear-gradient(135deg,#e8e2d0,#9cc3a0)"></i>Topokarte</button>
   </div>
 </header>
@@ -400,10 +406,17 @@ mapEl.addEventListener('wheel',e=>{
   ziel=Math.min(map.getMaxZoom(),Math.max(map.getMinZoom(),(neu?map.getZoom():ziel)-px*(e.ctrlKey?0.0144:0.004)));
   if(neu) requestAnimationFrame(radLauf);
 },{passive:false});
-// Übersicht von Esri, ab Zoom 12 die amtliche Wanderkarte von IGN mit Höhenlinien und Pfaden
-const kUeber=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:11,attribution:'Kacheln © Esri'});
-const kWander=L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:12,maxZoom:18,keepBuffer:4,attribution:'Wanderkarte © IGN'});
-const tiles=L.layerGroup([kUeber,kWander]);
+// Übersicht von Esri, darüber blendet zwischen Zoom 11,1 und 11,6 die amtliche Wanderkarte von IGN ein.
+// kGrund deckt immer die ganze Insel und kUeber bleibt unter der Wanderkarte liegen, damit beim Zoomen nie eine leere Fläche aufblitzt.
+const kGrund=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{minNativeZoom:9,maxNativeZoom:9,maxZoom:18,keepBuffer:20,zIndex:1});
+const kUeber=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:11,maxZoom:18,keepBuffer:4,zIndex:2,attribution:'Kacheln © Esri'});
+const kWander=L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{minZoom:11,maxZoom:18,keepBuffer:4,zIndex:3,opacity:0,className:'ign',attribution:'Wanderkarte © IGN'});
+const tiles=L.layerGroup([kGrund,kUeber,kWander]);
+function blende(z){
+  const o=Math.max(0,Math.min(1,(z-11.1)/.5)); if(o===kWander.options.opacity) return;
+  kWander.options.opacity=o; const c=kWander.getContainer(); if(c) c.style.opacity=o;
+}
+map.on('zoom zoomend',()=>blende(map.getZoom())).on('zoomanim',e=>blende(e.zoom)); blende(map.getZoom());
 L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
 const ov=L.imageOverlay(render('land'),B,{interactive:false}).addTo(map);
 let mode='land', detail=false;
@@ -584,6 +597,8 @@ const XG={schnorchel:'Zu sehen',markt:'Grösse',sport:'Einordnung',wandern:'Andr
 const XW={schnorchel:'Einstieg',markt:'Wann',sport:'Angebot',wandern:'Tour',essen:'Geöffnet'};
 const div=(cls,html)=>L.divIcon({className:'mk '+cls,html,iconSize:[0,0]});
 const groups={};
+// Auswahl: leer heisst alles sichtbar, sonst nur das Angehakte
+const wahl=new Set(), an=c=>!wahl.size||wahl.has(c);
 // Stand einer Tour: geprüfte Angabe, dazu laufend der Abgleich mit den Sperrungen der ONF
 const STUFEN=['Alle','Leicht','Mittel','Schwierig'];
 const stufeS=q=>q.live?2:q.s[0];
@@ -600,15 +615,35 @@ for(const q of P){
   const [im,ln]=media(q.n);
   L.marker(q.p,{icon,title:q.full||q.n,keyboard:true}).bindPopup(`<b class="t">${head}</b>${im}${esc(q.t)}<br>${ln}<div class="cli">Hier: ${climLine(q.p[0],q.p[1])}</div>`,{maxWidth:270}).addTo(groups[q.c]);
 }
+const SM=[];
 for(const q of X){
   const icon=div(q.c+(q.a?' alt':''),`<span class="b">${XL[q.c]}</span><span class="l v${q.v||3}${q.left?' left':''}">${esc(q.n)}</span>`);
   const [im,ln]=media(q.n);
   const ext=(q.u?`<a class="pl" href="${esc(q.u[0])}" target="_blank" rel="noopener">${esc(q.u[1])} ↗</a> `:'')+(q.tel?`<a class="pl" href="tel:${q.tel}">Anrufen: ${q.tel.replace(/^\+262(\d{3})(\d\d)(\d\d)(\d\d)$/,'0$1 $2 $3 $4')}</a>`:'');
   const mk=L.marker(q.p,{icon,title:q.n,keyboard:true,zIndexOffset:200}).bindPopup(()=>`<b class="t">${esc(q.n)}</b>${q.z?`<span class="h">${STUFEN[q.z[1]]} · ${esc(q.z[2])}</span>${standHtml(q)}`:''}${q.sn?`<div class="stand s${q.sn[0]}"><b class="st s${q.sn[0]}">${esc(q.sn[1])}</b><br>${esc(q.sn[2])} <span class="fn">Geprüft 30.12.2026. Vor Ort zählen Flaggen und Schilder.</span></div>`:''}${im}<span class="q"><b>${XW[q.c]}:</b> ${esc(q.w)}</span><span class="q"><b>${q.gl||XG[q.c]}:</b> ${esc(q.g)}</span><span class="q"><b>Angaben belegt:</b> ${esc(q.b)}</span>${ln}${ext}`,{maxWidth:290}).addTo(groups[q.c]);
+  if(q.c==='schnorchel'){mk.setZIndexOffset(3000); SM.push(mk)}
   if(q.r){
     L.polyline(q.r,{color:'#fff',weight:7,opacity:.85,interactive:false}).addTo(groups[q.c]);
     L.polyline(q.r,{color:'#6d3fa8',weight:3.5,bubblingMouseEvents:false}).on('click',e=>mk.openPopup(e.latlng)).addTo(groups[q.c]);
     q.mk=mk; q.li=groups[q.c].getLayers().at(-1); mk.on('popupopen',()=>betone(q));
+  }
+}
+// In der Übersicht liegen die Plätze zu eng: nahe beieinander wird ein Zeichen mit Anzahl daraus
+let bund='';
+function buendeln(){
+  const g=groups.schnorchel, z=map.getZoom(), B=[];
+  mapEl.classList.toggle('weit',z<11.5);
+  for(const m of SM){
+    const p=map.project(m.getLatLng(),z), b=z<11.5&&!m.isPopupOpen()&&B.find(b=>!b.fest&&b.p.distanceTo(p)<34);
+    if(b){b.m.push(m); b.p=b.p.multiplyBy(b.m.length-1).add(p).divideBy(b.m.length)} else B.push({p,m:[m],fest:m.isPopupOpen()});
+  }
+  const neu=B.map(b=>b.m.map(m=>SM.indexOf(m)).join()).join('|'); if(neu===bund) return; bund=neu;
+  const soll=new Set(B.filter(b=>b.m.length===1).map(b=>b.m[0]));
+  g.eachLayer(l=>{if(!soll.has(l)) g.removeLayer(l)});
+  for(const m of soll) if(!g.hasLayer(m)) g.addLayer(m);
+  for(const b of B) if(b.m.length>1){
+    const n=b.m.length, ll=L.latLngBounds(b.m.map(m=>m.getLatLng()));
+    L.marker(map.unproject(b.p,z),{icon:div('schnorchel bund',`<span class="b">${XL.schnorchel}${n}</span><span class="l v1">Schnorcheln</span>`),title:`${n} Schnorchelplätze, antippen zum Vergrössern`,keyboard:true,zIndexOffset:3100}).on('click',()=>map.fitBounds(ll,{maxZoom:14,animate:!ruhig,...platz()})).addTo(g);
   }
 }
 let betont=null;
@@ -635,7 +670,7 @@ const meer=L.layerGroup();
 for(const z of [[[-21.07401,55.21198],[-21.07378,55.2191],[-21.07885,55.21943],[-21.08143,55.22194],[-21.08426,55.21281]],[[-21.10288,55.23277],[-21.09851,55.23618],[-21.10151,55.24105],[-21.10614,55.23772]],[[-21.15452,55.27175],[-21.15067,55.27463],[-21.15404,55.28071],[-21.15754,55.2777]],[[-21.17125,55.28153],[-21.17111,55.28554],[-21.17469,55.28588],[-21.17492,55.28171]],[[-21.26727,55.32453],[-21.26711,55.33134],[-21.27035,55.33259],[-21.27055,55.32576]]]) L.polygon(z,{color:'#e0a800',weight:3,dashArray:'8 6',fillColor:'#ffd400',fillOpacity:.22,bubblingMouseEvents:false}).bindPopup('<b class="t">Sperrzone im Meeresreservat</b><span class="q">Schwimmen, Schnorcheln, Paddeln und Boote sind hier verboten. Im Wasser markieren gelbe Bojen die Grenze.</span><span class="q"><b>Angaben belegt:</b> Gut: Koordinaten aus dem Dekret zum Meeresreservat (Fassung 2014).</span>').addTo(meer);
 L.circle([-21.0855,55.2222],{radius:140,color:'#d0021b',weight:3,dashArray:'4 6',fillOpacity:.12,bubblingMouseEvents:false}).bindPopup('<b class="t">Passe de l’Ermitage: Lebensgefahr</b><span class="q">Durch diese Lücke im Riff zieht die Strömung ins offene Meer. Weiten Abstand halten, auch bei ruhigem Wasser. Der Kreis ist ungefähr.</span>').addTo(meer);
 function meerZeigen(){
-  document.querySelector('.chip[data-c=schnorchel]').getAttribute('aria-pressed')==='true'&&map.getZoom()>=12?meer.addTo(map):meer.remove();
+  an('schnorchel')&&map.getZoom()>=12?meer.addTo(map):meer.remove();
 }
 map.on('zoomend',meerZeigen);
 
@@ -682,7 +717,7 @@ function sperrLaden(){
   }).catch(()=>{}).finally(()=>{for(const x of document.querySelectorAll('.sperrT')) x.textContent=sperrT});
 }
 function sperrZeigen(){
-  document.querySelector('.chip[data-c=wandern]').getAttribute('aria-pressed')==='true'&&map.getZoom()>=11?sperr.addTo(map):sperr.remove();
+  an('wandern')&&map.getZoom()>=11?sperr.addTo(map):sperr.remove();
 }
 map.on('zoomend',sperrZeigen); sperrLaden();
 
@@ -728,6 +763,7 @@ function blattInfo(){
   zeigeBlatt('info',`<h2>Infos</h2>${mode==='land'?'':`<p style="margin:0 0 4px"><b>${mode==='regen'?'Regen':'Temperatur'} Dezember und Januar</b></p><div class="cl">${(mode==='regen'?RC:TC).map(k=>`${sw(k.c)}<span><b>${k.n}</b>${k.t}</span>`).join('')}</div>${mode==='regen'?'<p style="margin:0 0 8px">Zahl bei den Messstationen: mittlerer Regen pro Monat. Tippen zeigt die Messwerte.</p>':''}`}
     <details name="inf" open><summary>Tagesausflüge</summary><div class="tour" role="group" aria-label="Tagesausflüge">${TAGE.map((k,i)=>`<button data-tour="${i}" aria-pressed="${i===tour}">${esc(k.n)}</button>`).join('')}</div><p id="tt" aria-live="polite">${tour===null?'':esc(TAGE[tour].t)}</p></details>
     <details name="inf"><summary>Baden und Zeichen</summary><ul>
+    <li>Oben etwas antippen: Nur das Angehakte bleibt sichtbar, mehrere gehen zusammen. «Alles» zeigt wieder alles.</li>
     <li><span class="pk"></span>Baden erlaubt: Lagune, Netzzone oder Felsbecken. Netzzonen sind manchmal geschlossen.</li>
     <li><span class="pk leer"></span>Baden verboten. Wegen Haien gilt das Verbot überall sonst bis 300 m vor der Küste.</li>
     <li>Vor Ort zählen Flaggen und Schilder.</li>
@@ -772,8 +808,7 @@ function insBild(ll){
   if(x||y) map.panBy([x,y],{animate:!ruhig});
 }
 function zeigWeg(q){
-  const chip=document.querySelector('.chip[data-c=wandern]');
-  if(chip.getAttribute('aria-pressed')!=='true') chip.click();
+  if(!an('wandern')){wahl.add('wandern'); auswahl()}
   listeTop=inhalt.scrollTop; blatt.classList.add('vonliste');
   q.mk.openPopup(); map._stop();
   map.fitBounds(L.latLngBounds(q.r.flat()),{maxZoom:15,animate:false,...platz()});
@@ -800,7 +835,8 @@ function apply(){
   ov.setUrl(render(mode));
   ov.setOpacity(detail?(mode==='land'?0:0.55):1);
   mapEl.classList.toggle('topo',detail&&mode==='land');
-  const stOn=document.querySelector('.chip[data-c=station]').getAttribute('aria-pressed')==='true'&&mode!=='land';
+  if(mode==='land'&&wahl.delete('station')) auswahl();
+  const stOn=an('station')&&mode!=='land';
   stOn?groups.station.addTo(map):groups.station.remove();
   document.querySelector('.chip[data-c=station]').hidden=mode==='land';
   document.getElementById('skala').innerHTML=mode==='land'?'':`<div class="cl">${(mode==='regen'?RC:TC).map(k=>`${sw(k.c)}<b>${k.n}</b>`).join('')}</div>`;
@@ -820,7 +856,7 @@ function declutter(){
     l.classList.toggle('left',!!l.dataset.left0);
     if(getComputedStyle(l).display==='none') continue;
     const c=[...m.classList].find(k=>k in PRIO), v=+((l.className.match(/v(\d)/)||[,3])[1]);
-    if(v>2&&map.getZoom()<10.5){l.classList.add('hid'); continue}
+    if(v>2&&map.getZoom()<10.5&&!wahl.size){l.classList.add('hid'); continue}
     items.push({l,ic,p:v*10+PRIO[c]});
   }
   items.sort((a,b)=>a.p-b.p);
@@ -835,28 +871,31 @@ function declutter(){
     it.l.classList.remove('hid'); placed.push(r); boxes.splice(0,boxes.length,...sv);
   }
 }
-map.on('zoomend moveend',()=>requestAnimationFrame(declutter));
+let ruhe; map.on('zoomstart movestart',()=>clearTimeout(ruhe)).on('zoomend moveend',()=>{clearTimeout(ruhe);ruhe=setTimeout(()=>{buendeln();declutter()},120)});
 for(const b of document.querySelectorAll('.seg button')) b.addEventListener('click',()=>{
   mode=b.dataset.m;
   for(const o of document.querySelectorAll('.seg button')) o.setAttribute('aria-pressed',o===b);
   apply();
 });
+function auswahl(){
+  document.getElementById('alles').setAttribute('aria-pressed',!wahl.size);
+  for(const b of document.querySelectorAll('.chip[data-c]')) b.setAttribute('aria-pressed',wahl.has(b.dataset.c));
+  for(const c in groups) an(c)&&(c!=='station'||mode!=='land')?groups[c].addTo(map):groups[c].remove();
+  sperrZeigen(); meerZeigen(); buendeln(); declutter();
+}
 for(const b of document.querySelectorAll('.chip[data-c]')) b.addEventListener('click',()=>{
-  const on=b.getAttribute('aria-pressed')!=='true';
-  b.setAttribute('aria-pressed',on);
-  if(b.dataset.c==='station') return apply();
-  on?groups[b.dataset.c].addTo(map):groups[b.dataset.c].remove();
-  sperrZeigen(); meerZeigen(); declutter();
+  const c=b.dataset.c; wahl.delete(c)||wahl.add(c); auswahl();
 });
+document.getElementById('alles').addEventListener('click',()=>{wahl.clear(); auswahl()});
 const note=document.getElementById('note');
 let warned=false;
 const dBtn=document.getElementById('detail');
 function setDetail(on){detail=on; dBtn.setAttribute('aria-pressed',on); on?tiles.addTo(map):tiles.remove(); apply()}
 // Nur aufs eigene Relief wechseln, wenn gar keine Kachel ankommt. Im Funkloch bleiben die geladenen Kacheln stehen.
 let kachelDa=false;
-for(const k of [kUeber,kWander]) k.on('tileload',()=>{kachelDa=true}).on('tileerror',()=>{if(kachelDa||warned||!detail)return;warned=true;setDetail(false);note.textContent='Die Topokarte lädt hier nicht (kein Internet oder im Claude-Link gesperrt). Angezeigt wird ein eigenes Relief.';note.style.display='block';setTimeout(()=>note.style.display='none',7000)});
+for(const k of [kGrund,kUeber,kWander]) k.on('tileload',()=>{kachelDa=true}).on('tileerror',()=>{if(kachelDa||warned||!detail)return;warned=true;setDetail(false);note.textContent='Die Topokarte lädt hier nicht (kein Internet oder im Claude-Link gesperrt). Angezeigt wird ein eigenes Relief.';note.style.display='block';setTimeout(()=>note.style.display='none',7000)});
 dBtn.addEventListener('click',()=>{warned=false;setDetail(!detail)});
-setDetail(true);
+setDetail(true); buendeln(); declutter();
 // Eigener Standort: bleibt im Browser, wird nirgends gespeichert oder verschickt
 let ich=null, kreis=null, watch=null, folgen=false;
 const melde=t=>{note.textContent=t;note.style.display='block';clearTimeout(melde.t);melde.t=setTimeout(()=>note.style.display='none',7000)};
